@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prounis 风格 · 手工珠宝</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #faf7f2;
+      color: #2e2a26;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --bg: #faf7f2;
+      --ink: #2e2a26;
+      --muted: #7a6e62;
+      --gold: #b89a6c;
+      --gold-light: #d9c9b0;
+      --line: #e3dbd0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-brand {
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* 首屏 */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3rem 4rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 28rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-link {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 0.4rem;
+      width: fit-content;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .hero-link:hover { color: var(--gold); border-color: var(--ink); }
+
+    .hero-visual {
+      background-color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 工艺区：左文右图 */
+    .craft {
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .craft-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .craft-heading {
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1.8rem;
+    }
+
+    .craft-heading em { font-style: italic; color: var(--gold); }
+
+    .craft-body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 300;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 32rem;
+      margin-bottom: 2rem;
+    }
+
+    .craft-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: #e8e0d5;
+    }
+
+    .craft-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .craft-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .detail-item {
+      border-left: 2px solid var(--gold-light);
+      padding-left: 1.8rem;
+    }
+
+    .detail-item h4 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-item p {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* 系列展示 */
+    .collection {
+      padding: 6rem 5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .collection-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3rem;
+    }
+
+    .collection-header h3 { font-size: 1.8rem; font-weight: 400; }
+
+    .collection-header span {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .card { text-decoration: none; color: inherit; display: block; }
+
+    .card-visual {
+      aspect-ratio: 1 / 1;
+      background-color: #efe9e0;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-visual img { transform: scale(1.04); }
+
+    .card-title { font-size: 0.95rem; font-weight: 400; margin-bottom: 0.3rem; }
+
+    .card-material {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* 故事区：左图右文 */
+    .story {
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      background-color: #f3ede5;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .story-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: #e8e0d5;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-quote {
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.4;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .story-quote::before {
+      content: '“';
+      font-size: 3rem;
+      color: var(--gold);
+      display: block;
+      line-height: 0.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .story-text {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .story-text p + p { margin-top: 1.2rem; }
+
+    .footer {
+      padding: 3rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.7rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 3rem 1.5rem; order: 2; }
+      .hero-visual { min-height: 50vh; order: 1; }
+      .hero-title { font-size: 2.4rem; }
+      .craft { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2.5rem; }
+      .collection { padding: 3rem 1.5rem; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .story { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; }
+    }
+
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="#" class="nav-brand">Prounis</a>
+    <ul class="nav-links">
+      <li><a href="#">系列</a></li>
+      <li><a href="#">工艺</a></li>
+      <li><a href="#">故事</a></li>
+      <li><a href="#">预约</a></li>
+    </ul>
+  </nav>
+
+  <!-- 首屏：图1 粉钻心形戒指 -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">手工 · 纽约 · 自 2017</div>
+      <h1 class="hero-title">古老金工，<br><em>当代佩戴</em></h1>
+      <p class="hero-desc">
+        每一件作品都以回收 22K 金手工锻打而成，保留材质在时间中形成的温润光泽。
+        灵感来自古代世界的纹样与家族记忆，在曼哈顿的作坊里，以缓慢的节奏完成。
+      </p>
+      <a href="#" class="hero-link">探索新作</a>
+    </div>
+    <div class="hero-visual">
+      <!-- 图片 1 -->
+      <img src="images/1.jpg" alt="粉钻心形光环戒指">
+    </div>
+  </section>
+
+  <!-- 工艺区：图2 金叶浮雕钻戒 -->
+  <section class="craft">
+    <div>
+      <div class="craft-label">材质与工艺</div>
+      <h2 class="craft-heading">不是被制造，<br>而是被<em>锻打</em>而成</h2>
+      <p class="craft-body">
+        我们沿用古老的金属工艺——錾刻、浮雕、手工拉丝与编织链条。
+        金在匠人手中逐渐成形，表面留下细微的锤痕与哑光质感，
+        随着佩戴，皮肤会将金属慢慢打磨出只属于你的光泽。
+      </p>
+      <div class="craft-details">
+        <div class="detail-item">
+          <h4>古法浮雕</h4>
+          <p>从背面锤击金属，使叶片与纹样在正面浮现，古代符号被重新安放于日常。</p>
+        </div>
+        <div class="detail-item">
+          <h4>手工镶嵌</h4>
+          <p>每一颗主石由匠人手工安放、固定与抛光，保留金属与宝石之间的呼吸感。</p>
+        </div>
+        <div class="detail-item">
+          <h4>自然包浆</h4>
+          <p>初始为哑光质感，随时间与佩戴产生温润包浆，成为只属于你的作品。</p>
+        </div>
+      </div>
+    </div>
+    <div class="craft-image">
+      <!-- 图片 2 -->
+      <img src="images/2.jpg" alt="金叶浮雕钻戒">
+    </div>
+  </section>
+
+  <!-- 系列展示：图3 珍珠手链 + 图4 珍珠耳坠 + 图1 复用 -->
+  <section class="collection">
+    <div class="collection-header">
+      <h3>精选作品</h3>
+      <span>手工制作 · 复古灵感</span>
+    </div>
+    <div class="grid">
+      <a href="#" class="card">
+        <div class="card-visual">
+          <!-- 图片 3 -->
+          <img src="images/3.jpg" alt="珍珠链条手链">
+        </div>
+        <div class="card-title">珍珠链条手链</div>
+        <div class="card-material">珍珠 · 手工编织</div>
+      </a>
+      <a href="#" class="card">
+        <div class="card-visual">
+          <!-- 图片 4 -->
+          <img src="images/4.jpg" alt="复古水滴珍珠耳坠">
+        </div>
+        <div class="card-title">复古水滴珍珠耳坠</div>
+        <div class="card-material">珍珠 · 复古银托</div>
+      </a>
+      <a href="#" class="card">
+        <div class="card-visual">
+          <!-- 图片 1 复用于系列第三格 -->
+          <img src="images/1.jpg" alt="粉钻心形光环戒指">
+        </div>
+        <div class="card-title">粉钻心形光环戒指</div>
+        <div class="card-material">粉钻 · 光环镶嵌</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 故事区：图2 复用为工坊/细节氛围 -->
+  <section class="story">
+    <div class="story-image">
+      <!-- 图片 2 复用 -->
+      <img src="images/2.jpg" alt="金叶浮雕工艺细节">
+    </div>
+    <div>
+      <div class="story-quote">一件珠宝的生命，<br>从佩戴者的第一道划痕开始。</div>
+      <div class="story-text">
+        <p>
+          品牌始于旧世界的精致记忆：手工锤击的金属、自然生长的珍珠、
+          以及被时间打磨过的复古镶嵌。这些元素成为视觉语言的底色。
+        </p>
+        <p>
+          古代纹样——月桂、叶片、几何——被简化为当代的线条。
+          不追求完美无瑕的工业表面，而是让每一件作品在时间里慢慢成为佩戴者自己的故事。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Prounis 风格演示</span>
+    <span>手工 · 复古 · 自然材质</span>
+  </footer>
+
+</body>
+</html>
